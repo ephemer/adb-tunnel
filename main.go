@@ -36,7 +36,7 @@ import (
 const adbServerAddress = "127.0.0.1:5037"
 
 func main() {
-	port := flag.Int("port", 5037, "local port to serve adb on when connecting")
+	port := flag.Int("port", 5038, "local port to serve the remote adb on, next to the local adb server on 5037")
 	flag.Parse()
 	log.SetFlags(0)
 
@@ -176,7 +176,7 @@ func connect(tunnelURL string, port int) {
 	fmt.Printf("Connected. adb on port %d now talks to the remote machine:\n", port)
 	devices, _ := exec.Command("adb", "-P", fmt.Sprint(port), "devices", "-l").CombinedOutput()
 	fmt.Print(string(devices))
-	fmt.Println("Keep this window open. Press Ctrl+C to stop.")
+	fmt.Printf("\nUse it with `adb -P %d …`, or `export ANDROID_ADB_SERVER_PORT=%d` in a shell. Local adb on 5037 is untouched.\nKeep this window open. Press Ctrl+C to stop.\n", port, port)
 	select {}
 }
 
